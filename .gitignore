@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml
+
+# Kept off GitHub: coursework documents with names and matric numbers, and the lecturer's brief
+report/
+*.pdf
+*.pptx
+
+# Only the .xlsx copy of the dataset is used
+data/*.zip
+*.arff

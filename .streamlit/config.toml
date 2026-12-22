@@ -1,0 +1,20 @@
+[server]
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#23292C"
+backgroundColor = "#F3F4F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#23292C"
+borderColor = "#7F898C"
+redColor = "#BF0A26"
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap"
+headingFont = "Gabarito:https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap"
+baseRadius = "10px"
+
+[client]
+toolbarMode = "minimal"

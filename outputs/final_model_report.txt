@@ -1,0 +1,14 @@
+Configuration B
+              precision    recall  f1-score   support
+
+    BARBUNYA     0.9237    0.9132    0.9184       265
+      BOMBAY     1.0000    1.0000    1.0000       104
+        CALI     0.9305    0.9448    0.9376       326
+    DERMASON     0.9154    0.9309    0.9231       709
+       HOROZ     0.9615    0.9409    0.9511       372
+       SEKER     0.9413    0.9483    0.9448       406
+        SIRA     0.8880    0.8729    0.8804       527
+
+    accuracy                         0.9262      2709
+   macro avg     0.9372    0.9358    0.9365      2709
+weighted avg     0.9262    0.9262    0.9261      2709

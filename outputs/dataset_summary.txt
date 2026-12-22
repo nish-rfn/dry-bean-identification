@@ -1,0 +1,7 @@
+Rows in file: 13611
+Features: 16, classes: 7
+Missing values: 0
+Exact duplicate rows: 68 ({'HOROZ': 68})
+Rows after removing duplicates: 13543
+Area outliers by the 1.5 x IQR rule: 551 ({'BOMBAY': 522, 'CALI': 24, 'BARBUNYA': 5})
+BOMBAY rows in total: 522, so removing Area outliers would delete 100% of that class.
