@@ -2,6 +2,8 @@
 
 CCS4602 Machine Learning group project. A Multi-Layer Perceptron identifies seven dry bean varieties from measurements, and a Streamlit app uses the saved model.
 
+Live app: https://dry-bean-identification.streamlit.app
+
 ## Set up (once, on each computer)
 
 Python 3.13, in PowerShell, from this folder:
