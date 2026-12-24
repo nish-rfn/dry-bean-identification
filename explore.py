@@ -1,6 +1,6 @@
 """Chapter 2: dataset checks and exploratory figures. Writes to outputs/."""
 import beans
-from plotstyle import DIVERGING, SERIES, plt
+from plotstyle import ACCENT, DIVERGING, plt
 
 raw = beans.load_data()
 data = raw.drop_duplicates()
@@ -23,7 +23,7 @@ data[beans.FEATURES].describe().T.to_csv(beans.OUT / "feature_statistics.csv")
 
 counts = data["Class"].value_counts().sort_values()
 fig, ax = plt.subplots(figsize=(7, 3.2))
-bars = ax.barh(counts.index, counts, color=SERIES[0], height=0.55)
+bars = ax.barh(counts.index, counts, color=ACCENT, height=0.55)
 ax.bar_label(bars, fmt="{:,.0f}", padding=4)
 ax.set(title="Beans per variety after removing duplicates", xticks=[])
 ax.spines["bottom"].set_visible(False)
@@ -35,9 +35,9 @@ fig, axes = plt.subplots(3, 2, figsize=(7.5, 6.6), sharey=True, layout="constrai
 for ax, f in zip(axes.flat, beans.MEASURED):
     ax.boxplot(
         [data.loc[data["Class"] == c, f] for c in order], orientation="horizontal", tick_labels=order,
-        patch_artist=True, widths=0.55, boxprops={"facecolor": "#cce3fd", "edgecolor": SERIES[0]},
-        medianprops={"color": "#0e3d7e", "linewidth": 2}, whiskerprops={"color": SERIES[0]},
-        capprops={"color": SERIES[0]}, flierprops={"marker": ".", "markersize": 2, "markeredgecolor": "#84b9f3"},
+        patch_artist=True, widths=0.55, boxprops={"facecolor": "#cce3fd", "edgecolor": ACCENT},
+        medianprops={"color": "#0e3d7e", "linewidth": 2}, whiskerprops={"color": ACCENT},
+        capprops={"color": ACCENT}, flierprops={"marker": ".", "markersize": 2, "markeredgecolor": "#84b9f3"},
     )
     ax.set_title(f)
     ax.grid(axis="x")

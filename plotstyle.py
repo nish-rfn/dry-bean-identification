@@ -5,10 +5,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
-SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+INK, MUTED, GRID, ACCENT = "#191919", "#666666", "#e7e7e7", "#257de0"
 BLUES = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#cce3fd", "#338ced", "#0e3d7e"])
-DIVERGING = LinearSegmentedColormap.from_list("diverging", ["#dc3c3d", "#efefef", "#257de0"])
+DIVERGING = LinearSegmentedColormap.from_list("diverging", ["#dc3c3d", "#efefef", ACCENT])
 
 plt.rcParams.update({
     "font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 10, "text.color": INK,

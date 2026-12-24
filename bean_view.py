@@ -128,7 +128,8 @@ export default function ({ data, parentElement: root }) {
     $("path.minor").style.transform = `translate(${x + 16}px, 0) scale(1, ${y})`;
     $("text.major").style.transform = `translate(0, ${y + 44}px)`;
     $("text.minor").style.transform = `translate(${x + 26}px, 9px)`;
-    axes.forEach((a, i) => { $(["text.major", "text.minor"][i]).textContent = Math.round(a).toLocaleString("en"); });
+    $("text.major").textContent = Math.round(axes[0]);
+    $("text.minor").textContent = Math.round(axes[1]);
   }
   show($(".mine"), drawn);
   show($(".all"), !drawn);

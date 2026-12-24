@@ -10,11 +10,11 @@ MODEL = ROOT / "model.joblib"
 OUT = ROOT / "outputs"
 
 # Measured from the bean image. The other 10 features are exact formulas of these.
-MEASURED = ["Area", "Perimeter", "MajorAxisLength", "MinorAxisLength", "ConvexArea", "Extent"]
 LABELS = {
     "Area": "Area", "Perimeter": "Perimeter", "MajorAxisLength": "Major axis length",
     "MinorAxisLength": "Minor axis length", "ConvexArea": "Convex area", "Extent": "Extent",
 }
+MEASURED = list(LABELS)
 # All 16 model inputs, spelled and ordered as in the UCI file.
 FEATURES = [
     "Area", "Perimeter", "MajorAxisLength", "MinorAxisLength", "AspectRation", "Eccentricity",

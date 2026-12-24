@@ -8,7 +8,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 import beans
-from plotstyle import BLUES, SERIES, plt
+from plotstyle import ACCENT, BLUES, INK, MUTED, plt
 
 SEED = 42
 JOBS = 6  # half of a 12-core machine; lower it on a smaller one
@@ -100,7 +100,7 @@ def main():
 def draw(results, models, predictions, y_test, classes, best):
     fig, ax = plt.subplots(figsize=(7, 3))
     y = range(len(results))[::-1]
-    ax.errorbar(results["cv_f1_mean"], y, xerr=results["cv_f1_std"], fmt="o", color=SERIES[0], markersize=8, capsize=3)
+    ax.errorbar(results["cv_f1_mean"], y, xerr=results["cv_f1_std"], fmt="o", color=ACCENT, markersize=8, capsize=3)
     for position, value in zip(y, results["cv_f1_mean"]):
         ax.annotate(f"{value:.4f}", (value, position), xytext=(0, 8), textcoords="offset points", ha="center")
     ax.set_yticks(list(y), [
@@ -112,13 +112,13 @@ def draw(results, models, predictions, y_test, classes, best):
 
     fig, axes = plt.subplots(2, 3, figsize=(7.5, 4.6), sharex=True, sharey=True, layout="constrained")
     for ax, (name, model) in zip(axes.flat, models.items()):
-        ax.plot(model["mlp"].loss_curve_, color=SERIES[0], linewidth=2)
+        ax.plot(model["mlp"].loss_curve_, color=ACCENT, linewidth=2)
         ax.set(title=f"Configuration {name}", ylim=(0, 0.6))
         ax.grid(axis="y")
     axes[0, 2].tick_params(labelbottom=True)
     axes[1, 2].axis("off")
-    fig.supxlabel("Iteration", color="#666666", fontsize=10)
-    fig.supylabel("Training loss", color="#666666", fontsize=10)
+    fig.supxlabel("Iteration", color=MUTED, fontsize=10)
+    fig.supylabel("Training loss", color=MUTED, fontsize=10)
     fig.savefig(beans.OUT / "fig_loss_curves.png")
 
     for name in models:
@@ -128,7 +128,7 @@ def draw(results, models, predictions, y_test, classes, best):
         ax.imshow(share, cmap=BLUES, vmin=0, vmax=1)
         for i in range(len(classes)):
             for j in range(len(classes)):
-                ax.text(j, i, matrix[i, j], ha="center", va="center", color="white" if share[i, j] > 0.5 else "#191919")
+                ax.text(j, i, matrix[i, j], ha="center", va="center", color="white" if share[i, j] > 0.5 else INK)
         ax.set_xticks(range(len(classes)), classes, rotation=45, ha="right")
         ax.set_yticks(range(len(classes)), classes)
         ax.set(xlabel="Predicted variety", ylabel="True variety")

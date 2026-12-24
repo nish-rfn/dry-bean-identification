@@ -59,7 +59,7 @@ st.write(
     "Enter six measurements of one bean, taken from its image. "
     "The trained neural network then identifies which of seven varieties it is."
 )
-left, right = st.columns([1, 1], gap="large")
+left, right = st.columns(2, gap="large")
 
 with left:
     st.pills(
